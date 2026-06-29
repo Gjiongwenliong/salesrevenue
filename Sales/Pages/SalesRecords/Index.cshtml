@@ -1,0 +1,31 @@
+@page
+@model Sales.Pages.SalesRecords.IndexModel
+
+<h2>Sales Records</h2>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Date</th>
+            <th>Product</th>
+            <th>Amount</th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+    @foreach (var item in Model.Records)
+    {
+        <tr>
+            <td>@item.Date.ToShortDateString()</td>
+            <td>@item.ProductName</td>
+            <td>@item.Amount</td>
+            <td>
+                <a asp-page="Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+    }
+    </tbody>
+</table>
+
+<a asp-page="Create" class="btn btn-primary">Create New</a>
